@@ -38,11 +38,16 @@ def test_everything_moves_under_the_prefix(mounted):
 def test_unprefixed_paths_are_not_served(mounted):
     client = mounted("/haulsafe")
     assert client.get("/api/health").status_code == 404
-    assert client.get("/").status_code == 404
+    assert client.get("/trip/42").status_code == 404
 
 
 def test_prefix_without_trailing_slash_redirects(mounted):
     response = mounted("/haulsafe").get("/haulsafe")
+    assert response.status_code == 302 and response["Location"] == "/haulsafe/"
+
+
+def test_bare_root_redirects_to_prefix(mounted):
+    response = mounted("/haulsafe").get("/")
     assert response.status_code == 302 and response["Location"] == "/haulsafe/"
 
 

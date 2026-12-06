@@ -14,6 +14,7 @@ app_urls = [
 _prefix = settings.URL_PREFIX.strip("/")
 if _prefix:
     urlpatterns = [
+        path("", RedirectView.as_view(url=f"/{_prefix}/", query_string=True)),
         path(_prefix, RedirectView.as_view(url=f"/{_prefix}/", query_string=True)),
         path(f"{_prefix}/", include(app_urls)),
     ]
