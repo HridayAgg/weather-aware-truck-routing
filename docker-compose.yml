@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: haulsafe:latest
+    ports:
+      - "127.0.0.1:8796:8000"
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_BEHIND_PROXY: "1"   # honour X-Forwarded-Proto from the TLS-terminating proxy
+      URL_PREFIX: "${URL_PREFIX:-}"
+      DRF_NUM_PROXIES: "${DRF_NUM_PROXIES:-1}"
+    volumes:
+      - haulsafe-cache:/app/backend/.cache
+
+volumes:
+  haulsafe-cache:

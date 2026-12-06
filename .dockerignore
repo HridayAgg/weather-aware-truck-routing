@@ -1,0 +1,12 @@
+.git
+.github
+**/node_modules
+**/.venv
+**/.cache
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.env
+# docs/screenshots are small and fine to include; nothing in docs is needed at runtime
+docs/WALKTHROUGH.md
